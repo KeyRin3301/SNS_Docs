@@ -1,0 +1,191 @@
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% filename: main.tex
+% author      : 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% BUGFIX: Save LaTeX kernel version of \@xfloat
+\makeatletter
+\let\my@xfloat\@xfloat
+\makeatother
+
+% use ateneo de naga etd class (actually modified virginia tech's etd class)
+\documentclass[oneside]{etd2014}
+
+% BUGFIX: Create a modified copy of \@xfloat using the kernel definition
+\makeatletter
+\def\@xfloat#1[#2]{
+	\my@xfloat#1[#2]%
+	\def\baselinestretch{1}%
+	\@normalsize \normalsize
+}
+
+\def\@makechapterhead#1{%
+  %%%%\vspace*{50\p@}% %%% removed!
+  {\parindent \z@ \centering \normalfont
+    \ifnum \c@secnumdepth >\m@ne
+        \Huge\bfseries \@chapapp\space \thechapter
+        \par\nobreak
+        \vskip 20\p@
+    \fi
+    \interlinepenalty\@M
+    \Huge \bfseries #1\par\nobreak
+    \vskip 40\p@
+  }}
+\def\@makeschapterhead#1{%
+  %%%%%\vspace*{50\p@}% %%% removed!
+  {\parindent \z@ \centering
+    \normalfont
+    \interlinepenalty\@M
+    \Huge \bfseries  #1\par\nobreak
+    \vskip 40\p@
+  }}
+\makeatother
+
+% use these packages
+\newcommand{\dialogue}[2]{\vspace{1mm}\noindent\textbf{#1}: #2\par}
+\usepackage{dialogue}
+\usepackage{graphicx}
+\usepackage{lipsum}
+\usepackage{amssymb}
+\usepackage{gensymb}
+\usepackage{latexsym}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage{subfigure}
+\usepackage{algorithm,algorithmic}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\usepackage{tikz}
+\usetikzlibrary{positioning,calc}
+\usepackage{titlesec}
+
+\setcounter{secnumdepth}{4}
+
+\usepackage{pdfpages}
+\usepackage{indentfirst}
+
+
+\usepackage{listings}
+\definecolor{cppred}{rgb}{0.6,0,0} % for strings
+\definecolor{cppgreen}{rgb}{0.25,0.5,0.35} % comments
+\definecolor{cpppurple}{rgb}{0.5,0,0.35} % keywords
+\definecolor{cppdocblue}{rgb}{0.25,0.35,0.75} % doc
+ 
+\lstset{language=C++,
+basicstyle=\linespread{0.8}\ttfamily\small,
+keywordstyle=\color{cpppurple}\bfseries,
+stringstyle=\color{cppred},
+commentstyle=\color{cppgreen},
+morecomment=[s][\color{cppdocblue}]{/**}{*/},
+numbers=left,
+numberstyle=\tiny\color{black},
+% stepnumber=2,
+numbersep=10pt,
+tabsize=4,
+showspaces=false,
+showstringspaces=false}
+
+\graphicspath{{figs/}{./}}
+
+%\renewcommand{\floatpagefraction}{0.8}
+
+\makeindex
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\title{Sword and Serpent: Revisit Handyong and Oryol's Story Through an Immersive Role-Playing Game}
+
+\department{College of Information Technology Education}
+
+%option: \BSdegree 
+\BSdegree
+\field{Information Technology}
+\degreemonth{December 11}  % date of final defense
+\degreeyear{2025}
+\degreetime{9:00 am - 12:00 pm}
+\defenseroom{Room 104, Forbes College Main Campus, Legazpi City}
+
+\author{TBA}
+
+\fivestudents
+{RICKY M. BANTA}
+{ROYCETON E. LIM}
+{RONNEL L. MOSCOSO}
+{ARVIN STA. ROMANA}
+
+
+\adviser{JOEY G. SORIANO, MIT, LPT}
+\advisor {JOEY G. SORIANO, MIT, LPT}
+
+\librarian {MRS. JOECELYN A. ARIZAPA}
+\dean {JOEY G. SORIANO, MIT, LPT}
+\acadcoor {Engr. JOEY G. SORIANO, MIT, LPT}
+\president {ATTY. JOAN ELIZABETH L. AQUENDE}
+
+\threemembers
+{EMIL VINCENT SANTILLAN}
+{JOHN FRANCIS LOMEDA}
+{SENA MANGAMPO}
+\deanandchair
+{Engr. JOEY G. SORIANO, MIT, LPT} %dean
+{Engr. JOEY G. SORIANO, MIT, LPT} %program head
+
+\keywords{Video Game, Bicol Mythology, Unreal Engine}
+
+
+\begin{document}
+
+\maketitle
+\makereco
+\makepanelsapproval
+\makeresults
+\makeapproval
+\makeeditors
+\makelibrarian
+
+% \makeacceptance
+\makedeclaration
+
+%option: abstract or execsummary
+\include{acknowledgements}
+\include{abstract}
+\include{dedication}
+
+\begingroup
+\renewcommand*{\addvspace}[1]{}
+    \tableofcontents
+\listoffigures
+\listoftables
+\endgroup
+
+\beginbody
+\pagenumbering{arabic}
+
+\setlength{\parskip}{1em}
+
+\include{chap_introduction}
+\include{chap_review}
+\include{chap_techbackground}
+\include{chap_methodology}
+\include{chap_conclusion}
+
+\appendix
+\include{appendix_letters}
+\include{appendix_Transcripts}
+\include{appendix_questionaires}
+\include{appendix_clientEvaluation}
+\include{appendix_Resume}
+
+%\nocite{*}
+\bibliographystyle{siam}
+{
+\singlespace
+\bibliography{thesis}
+}
+
+%\include{vita}
+
+\end{document}
